@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us – Discord Timestamp Generator</title>
+<meta name="description" content="Contact the Timestamp Generator team with bug reports, feature requests, feedback or partnership questions.">
+<meta name="author" content="Waqas Bukhari">
+<meta name="theme-color" content="#5865F2">
+<link rel="canonical" href="https://timestampgenerator.github.io/contact.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Contact Us – Discord Timestamp Generator"><meta property="og:description" content="Contact the Timestamp Generator team with bug reports, feature requests, feedback or partnership questions."><meta property="og:url" content="https://timestampgenerator.github.io/contact.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","name":"Contact Us","url":"https://timestampgenerator.github.io/contact.html","description":"Contact the Timestamp Generator team with bug reports, feature requests, feedback or partnership questions.","isPartOf":{"@type":"WebSite","name":"Discord Timestamp Generator","url":"https://timestampgenerator.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://timestampgenerator.github.io/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://timestampgenerator.github.io/contact.html"}]}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Contact Us</span></nav>
+<h1>Contact Us</h1>
+
+<p class="lead">Found a bug, have a feature idea, or want to say hello? Send a message and we will read it.</p>
+<div class="card" style="max-width:640px">
+<form id="cf" novalidate>
+<label for="n">Your name</label><input id="n" required autocomplete="name">
+<label for="e">Your email</label><input id="e" type="email" required autocomplete="email">
+<label for="s">Topic</label><select id="s"><option>Bug report</option><option>Feature request</option><option>General feedback</option><option>Business inquiry</option></select>
+<label for="m">Message</label><textarea id="m" rows="6" required></textarea>
+<p id="er" style="color:#d83c3e;margin:8px 0 0"></p>
+<div class="row"><button class="btn" type="submit">Send message</button></div>
+</form></div>
+<h2 style="margin-top:36px">Before you write</h2>
+<p>If your timestamp shows the wrong time, first check that the correct time zone is selected and that your Unix value is in seconds. The <a href="/#faq">FAQ</a> covers the most common problems. We typically cannot help with Discord account issues, which are handled by Discord support.</p>
+<script>
+const CONTACT_EMAIL="your-email@example.com";
+document.getElementById("cf").addEventListener("submit",function(ev){ev.preventDefault();const g=i=>document.getElementById(i).value.trim(),er=document.getElementById("er");
+if(!g("n")||!/^\S+@\S+\.\S+$/.test(g("e"))||!g("m")){er.textContent="Please fill in your name, a valid email and a message.";return}
+er.textContent="";location.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("[Timestamp Generator] "+g("s"))+"&body="+encodeURIComponent(g("m")+"\n\nFrom: "+g("n")+" ("+g("e")+")")});
+</script>
+</div></main>
+<div id="site-footer"></div>
+<script src="/js/header.js"></script>
+<script src="/js/footer.js"></script>
+</body>
+</html>
