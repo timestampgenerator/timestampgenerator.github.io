@@ -3,7 +3,7 @@ let ts=Math.floor(Date.now()/1e3),tz=Intl.DateTimeFormat().resolvedOptions().tim
 const off=(t,z)=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(t*1e3)).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)/1e3-t};
 const toUnix=(v,z)=>{const m=v.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(!m)return null;const g=Date.UTC(m[1],m[2]-1,m[3],m[4],m[5])/1e3;let r=g-off(g,z);return g-off(r,z)};
 const fromUnix=(t,z)=>{const o=off(t,z);return new Date((t+o)*1e3).toISOString().slice(0,16)};
-const rel=t=>{let d=t-Date.now()/1e3;const u=[['year',31536e3],['month',2592e3],['day',86400],['hour',3600],['minute',60],['second',1]];for(const[n,s]of u)if(Math.abs(d)>=s||n==='second')return new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(Math.round(d/s),n)}};
+const rel=t=>{let d=t-Date.now()/1e3;const u=[['year',31536e3],['month',2592e3],['day',86400],['hour',3600],['minute',60],['second',1]];for(const[n,s]of u)if(Math.abs(d)>=s||n==='second')return new Intl.RelativeTimeFormat('en',{numeric:'auto'}).format(Math.round(d/s),n)};
 const show=(f,t)=>f[2]?new Intl.DateTimeFormat('en-US',{...f[2],timeZone:tz}).format(new Date(t*1e3)):rel(t);
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
@@ -24,5 +24,12 @@ $('#now').onclick=()=>setTs(Math.floor(Date.now()/1e3));
 $('#tom').onclick=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);setTs(Math.floor(d/1e3))};
 $('#fri').onclick=()=>{const d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));d.setHours(20,0,0,0);setTs(Math.floor(d/1e3))};
 setTs(ts);drawHist();setInterval(()=>{$('#fmts .fmt:last-child small').textContent=rel(ts);$('#msg').lastElementChild.textContent=rel(ts)},1000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));document.querySelectorAll('.reveal').forEach(e=>io.observe(e))}
 document.addEventListener('DOMContentLoaded',init);
+
+document.addEventListener('DOMContentLoaded',()=>{
+const Z=[['Los Angeles','America/Los_Angeles'],['New York','America/New_York'],['London','Europe/London'],['Berlin','Europe/Berlin'],['Karachi','Asia/Karachi'],['Tokyo','Asia/Tokyo'],['Sydney','Australia/Sydney']],w=document.getElementById('world');
+if(w){const d=()=>{w.innerHTML=Z.map(z=>`<div class="wc"><b>${new Intl.DateTimeFormat('en-US',{timeZone:z[1],timeStyle:'medium'}).format(new Date())}</b><span>${z[0]}</span></div>`).join('')};d();setInterval(d,1000)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip');if(!b)return;const r=document.createElement('span'),k=b.getBoundingClientRect();r.className='rip';r.style.left=e.clientX-k.left+'px';r.style.top=e.clientY-k.top+'px';b.appendChild(r);setTimeout(()=>r.remove(),600)});
+document.querySelectorAll('.grid .card').forEach(c=>c.addEventListener('pointermove',e=>{const k=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-k.left+'px');c.style.setProperty('--y',e.clientY-k.top+'px')}))});
