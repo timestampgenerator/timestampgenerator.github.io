@@ -11,6 +11,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Discord Timestamp Generator"><meta property="og:description" content="Create dynamic Discord timestamps that show in every member's local time."><meta property="og:url" content="https://timestampgenerator.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -29,7 +30,7 @@
 <body>
 <div id="site-header"></div>
 <main>
-<section class="hero" id="generator"><div class="wrap">
+<section class="hero" id="generator"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="wrap">
 <h1>Discord Timestamp Generator</h1>
 <p class="lead">Pick a date, time and time zone. Copy a code. Every member of your server sees the event in their own local time, with no conversions and no confusion.</p>
 <div class="tool">
@@ -44,6 +45,7 @@
 <div class="discord"><div class="av">D</div><div><strong>Event Bot</strong><div id="msg">&nbsp;<span></span></div></div></div></div>
 </div></div></section>
 
+<div class="worldbar" aria-label="Live world clocks"><div id="world" class="wrap"></div></div>
 <section class="alt" id="formats"><div class="wrap reveal">
 <h2>The seven Discord timestamp formats</h2>
 <p>Discord supports seven display styles, each selected by a single letter at the end of the code. Choosing the right one makes announcements easier to read, so here is what each style is best suited for.</p>
