@@ -1,0 +1,24 @@
+# Discord Timestamp Generator
+
+> A free, browser-based tool that converts any date, time and time zone into a Discord timestamp code (<t:UNIX:STYLE>) in seven formats, so every reader sees the event in their own local time. No login required; all calculations run locally in the browser. Independent project by Waqas Bukhari, not affiliated with Discord Inc.
+
+## Main tool
+
+- [Discord Timestamp Generator](https://timestampgenerator.github.io/): Pick a date, time and time zone, preview the result, and copy codes for short time (t), long time (T), short date (d), long date (D), short date/time (f), long date/time (F) and relative (R).
+
+## Guides on the homepage
+
+- [The seven timestamp formats](https://timestampgenerator.github.io/#formats): What each format letter displays and when to use it.
+- [How it works](https://timestampgenerator.github.io/#how): How a date becomes a Unix timestamp that Discord formats per reader.
+- [Time zones and daylight saving](https://timestampgenerator.github.io/#timezones): Why IANA zone names are safer than abbreviations like CST.
+- [Syntax cheat sheet](https://timestampgenerator.github.io/#syntax): The exact <t:UNIX:STYLE> pattern; the Unix value must be in seconds, not milliseconds.
+- [For bot developers](https://timestampgenerator.github.io/#developers): JavaScript and Python examples; timestamps render in messages and embed descriptions or field values, not in embed titles, footers or code blocks.
+- [FAQ](https://timestampgenerator.github.io/#faq): Common questions and fixes for wrong-time issues.
+
+## Site information
+
+- [About](https://timestampgenerator.github.io/about.html): Who built the tool and why.
+- [Contact](https://timestampgenerator.github.io/contact.html): Bug reports, feature requests and feedback.
+- [Privacy Policy](https://timestampgenerator.github.io/privacy.html): Event details stay in the browser; recent codes are stored locally on the device.
+- [Terms of Service](https://timestampgenerator.github.io/terms.html)
+- [Disclaimer](https://timestampgenerator.github.io/disclaimer.html)
