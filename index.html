@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discord Timestamp Generator – Free Dynamic Time Codes for Every Time Zone</title>
+<meta name="description" content="Free Discord timestamp generator. Pick a date, time and time zone, then copy a dynamic Discord timestamp code in seven formats, including live countdowns.">
+<meta name="author" content="Waqas Bukhari">
+<meta name="theme-color" content="#5865F2">
+<link rel="canonical" href="https://timestampgenerator.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="Discord Timestamp Generator"><meta property="og:description" content="Create dynamic Discord timestamps that show in every member's local time."><meta property="og:url" content="https://timestampgenerator.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Discord Timestamp Generator","url":"https://timestampgenerator.github.io/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Generate dynamic Discord timestamp codes in seven formats for any date, time and time zone.","author":{"@type":"Person","name":"Waqas Bukhari"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"WebSite","name":"Discord Timestamp Generator","url":"https://timestampgenerator.github.io/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://timestampgenerator.github.io/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a Discord timestamp?","acceptedAnswer":{"@type":"Answer","text":"A Discord timestamp is a short code in the form <t:UNIX:STYLE> that Discord replaces with a date or time shown in each reader's own time zone."}},
+{"@type":"Question","name":"How do I use a Discord timestamp?","acceptedAnswer":{"@type":"Answer","text":"Generate a code, copy it, and paste it into any Discord message. Discord renders it automatically after you send."}},
+{"@type":"Question","name":"Why does my timestamp show the wrong time?","acceptedAnswer":{"@type":"Answer","text":"Usually the wrong time zone was selected in the generator. Choose the zone where the event is scheduled, not the zone of the readers."}},
+{"@type":"Question","name":"Do Discord timestamps work in embeds?","acceptedAnswer":{"@type":"Answer","text":"Yes in descriptions and field values, but not in embed titles, footers or author names."}},
+{"@type":"Question","name":"Is the generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, needs no login, and runs entirely in your browser."}}]}
+]}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="hero" id="generator"><div class="wrap">
+<h1>Discord Timestamp Generator</h1>
+<p class="lead">Pick a date, time and time zone. Copy a code. Every member of your server sees the event in their own local time, with no conversions and no confusion.</p>
+<div class="tool">
+<div class="card"><h2 style="font-size:1.2rem">Choose your moment</h2>
+<label for="dt">Date and time</label><input type="datetime-local" id="dt">
+<label for="tz">Time zone</label><select id="tz"></select>
+<label for="unix">Unix timestamp (seconds)</label><input id="unix" inputmode="numeric">
+<div class="row"><button class="chip" id="now">Now</button><button class="chip" data-add="3600">In 1 hour</button><button class="chip" id="tom">Tomorrow 6 PM</button><button class="chip" id="fri">Next Friday 8 PM</button><button class="chip" data-add="604800">In 1 week</button></div>
+<label>Recently copied</label><div class="row" id="hist" style="margin-top:4px"></div>
+</div>
+<div class="card"><h2 style="font-size:1.2rem">Click a format to copy it</h2><div id="fmts"></div>
+<div class="discord"><div class="av">D</div><div><strong>Event Bot</strong><div id="msg">&nbsp;<span></span></div></div></div></div>
+</div></div></section>
+
+<section class="alt" id="formats"><div class="wrap reveal">
+<h2>The seven Discord timestamp formats</h2>
+<p>Discord supports seven display styles, each selected by a single letter at the end of the code. Choosing the right one makes announcements easier to read, so here is what each style is best suited for.</p>
+<div class="grid">
+<div class="card"><h3>Short time (t)</h3><p>Shows only the hour and minute, such as 9:30 PM. Use it for daily recurring events where the date is obvious, like a nightly raid or a stand-up call.</p></div>
+<div class="card"><h3>Long time (T)</h3><p>Adds seconds, such as 9:30:00 PM. This style suits giveaways, auctions and countdown-sensitive drops where the exact second matters to participants.</p></div>
+<div class="card"><h3>Short date (d)</h3><p>A compact numeric date like 11/27/2026. It is handy for deadlines in tables or changelogs, though the order of day and month follows the reader's locale.</p></div>
+<div class="card"><h3>Long date (D)</h3><p>Spells out the month, for example November 27, 2026. It removes any doubt about which number is the day, so it is a safe default for international communities.</p></div>
+<div class="card"><h3>Short date/time (f)</h3><p>Combines the long date with the time. This is the most popular format for event posts because it answers both questions, when and what time, in one phrase.</p></div>
+<div class="card"><h3>Long date/time (F)</h3><p>Includes the weekday, such as Friday, November 27, 2026 at 9:30 PM. Choose it for tournaments, premieres and meetings that people plan their week around.</p></div>
+<div class="card"><h3>Relative (R)</h3><p>Displays phrases like "in 3 hours" or "2 days ago" and keeps updating while the message is visible. Pair it with a full date to create a live countdown.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap reveal">
+<h2>How the Discord timestamp generator works</h2>
+<p>Creating a timestamp takes under a minute. First, select the date and time of your event using the picker above. Second, choose the time zone in which that time is expressed. The generator defaults to the zone your device reports, which is correct for most people scheduling their own events. Third, click any of the seven format cards to copy its code, then paste it into a Discord message and press send.</p>
+<p>Behind the scenes, the tool converts your chosen moment into a Unix timestamp, the number of seconds that have elapsed since January 1, 1970 in UTC. Discord stores no time zone with the message. It simply receives that number and formats it on each reader's device using the reader's own settings. That is why one message can read "8:00 PM" for someone in London and "3:00 PM" for someone in New York, and both are right.</p>
+<p>All calculations happen locally in your browser. Nothing you type is uploaded, and no account is required. The tool also accounts for daylight saving rules by using your browser's built-in international time data, so a summer event in a zone that changes its clocks is converted with the correct offset.</p>
+</div></section>
+
+<section class="alt" id="features"><div class="wrap reveal">
+<h2>Advanced features built for community managers</h2>
+<div class="grid">
+<div class="card"><h3>Every IANA time zone</h3><p>Choose from the full list of zones your browser supports, not just a handful of abbreviations like EST or PST that can be ambiguous.</p></div>
+<div class="card"><h3>Two-way Unix conversion</h3><p>Paste a Unix timestamp in seconds or milliseconds and the picker updates, or change the picker and the number follows. It is useful when debugging bots and logs.</p></div>
+<div class="card"><h3>One-click presets</h3><p>Jump to now, one hour from now, tomorrow evening, next Friday night or one week ahead, then fine-tune the result.</p></div>
+<div class="card"><h3>Live Discord preview</h3><p>A mock message shows how your timestamp will read, including a relative countdown that ticks every second.</p></div>
+<div class="card"><h3>Copy history</h3><p>Your last six copied codes are remembered on this device so you can reuse a recurring event without rebuilding it.</p></div>
+<div class="card"><h3>Mobile friendly</h3><p>The layout, menu and touch targets are designed for phones, because many moderators schedule events from the Discord mobile app.</p></div>
+</div></div></section>
+
+<section id="usecases"><div class="wrap reveal">
+<h2>Where Discord timestamps help most</h2>
+<p><strong>Gaming events.</strong> Raid nights, scrims, tournament check-ins and patch-day watch parties all draw players from many countries. A timestamp removes the need to post a list of conversions such as "8 PM EST, 1 AM GMT, 9 AM JST". One code does the job for everyone.</p>
+<p><strong>Study groups and classes.</strong> Online tutoring servers use timestamps to announce lessons, office hours and assignment deadlines. Students on different continents see exact local times and are far less likely to miss a session.</p>
+<p><strong>Giveaways and drops.</strong> Creators and brands run giveaways with strict start and end times. Combining the long date/time format with the relative format shows both the precise deadline and how long remains, which reduces disputes about whether an entry arrived on time.</p>
+<p><strong>Streams and premieres.</strong> Streamers announce go-live times to followers worldwide. A relative timestamp in an announcement channel becomes a live countdown that builds anticipation without further edits.</p>
+<p><strong>Remote teams.</strong> Companies that use Discord for internal communication schedule stand-ups and release windows without a shared calendar. A timestamp in a pinned message always matches each teammate's clock, including during daylight saving changes.</p>
+</div></section>
+
+<section class="alt" id="timezones"><div class="wrap reveal">
+<h2>Time zones and daylight saving, explained simply</h2>
+<p>Time zones are the most common reason scheduled events go wrong. A zone like America/New_York observes daylight saving, so its offset from UTC is -5 hours in winter and -4 hours in summer. Abbreviations such as CST can mean Central Standard Time, China Standard Time or Cuba Standard Time, which is why this generator uses full region names instead.</p>
+<p>When you select a zone, always choose the one where you are thinking about the event. If you say "7 PM in Berlin", select Europe/Berlin. The generator then works out the exact moment in UTC, and Discord handles the rest for your readers. You never need to ask members where they live.</p>
+<div style="overflow-x:auto"><table><tr><th>Zone</th><th>Winter offset</th><th>Summer offset</th></tr><tr><td>America/Los_Angeles</td><td>UTC-8</td><td>UTC-7</td></tr><tr><td>America/New_York</td><td>UTC-5</td><td>UTC-4</td></tr><tr><td>Europe/London</td><td>UTC+0</td><td>UTC+1</td></tr><tr><td>Europe/Berlin</td><td>UTC+1</td><td>UTC+2</td></tr><tr><td>Asia/Karachi</td><td>UTC+5</td><td>UTC+5 (no change)</td></tr><tr><td>Asia/Tokyo</td><td>UTC+9</td><td>UTC+9 (no change)</td></tr><tr><td>Australia/Sydney</td><td>UTC+11</td><td>UTC+10</td></tr></table></div>
+<p>Note that southern hemisphere zones such as Sydney shift in the opposite season, so "winter" and "summer" above refer to the northern calendar.</p>
+</div></section>
+
+<section id="syntax"><div class="wrap reveal">
+<h2>Discord timestamp syntax cheat sheet</h2>
+<p>Every timestamp follows the same pattern: an opening angle bracket, the letter t, a colon, the Unix time in seconds, an optional colon and style letter, and a closing bracket. If you leave out the style, Discord uses the short date/time look.</p>
+<pre>&lt;t:1798401600&gt;      default (short date/time)
+&lt;t:1798401600:t&gt;    short time
+&lt;t:1798401600:T&gt;    long time
+&lt;t:1798401600:d&gt;    short date
+&lt;t:1798401600:D&gt;    long date
+&lt;t:1798401600:f&gt;    short date/time
+&lt;t:1798401600:F&gt;    long date/time
+&lt;t:1798401600:R&gt;    relative</pre>
+<p>The number must be in seconds, not milliseconds. If your code shows a date thousands of years in the future, you probably pasted milliseconds. Divide by 1,000 and try again, or paste the value into the Unix field above and let the tool correct it automatically.</p>
+</div></section>
+
+<section class="alt" id="developers"><div class="wrap reveal">
+<h2>For bot developers and server admins</h2>
+<p>Bots can send timestamps in plain message content, and Discord renders them without any special API call. You only need the Unix time in seconds. Below are tiny examples in common languages.</p>
+<pre>// JavaScript
+const t = Math.floor(Date.now() / 1000) + 3600;
+channel.send(`Starts &lt;t:${t}:R&gt;`);
+
+# Python
+import time
+t = int(time.time()) + 3600
+await channel.send(f"Starts &lt;t:{t}:R&gt;")</pre>
+<p>Timestamps work in normal messages, embed descriptions and embed field values. They do not render in embed titles, footers or author names, in channel names, or in slash command descriptions. Inside code blocks, the raw text is shown instead of the rendered time, so keep timestamps outside backticks when you want them to display.</p>
+</div></section>
+
+<section id="tips"><div class="wrap reveal">
+<h2>Tips for clearer event announcements</h2>
+<p>Use the full date/time style for the main announcement and add a relative timestamp on the same line. Readers then see the exact schedule and a countdown together. Keep one event per message so that edits and reactions stay organized.</p>
+<p>Pin important events and repost a relative timestamp an hour before start. Because the relative code updates itself, even an old pinned message always shows the correct distance to the event. Avoid writing the time again as plain text, since that defeats the purpose and invites mismatches.</p>
+<p>Finally, test your code. Paste it into a private channel or direct message, confirm that the displayed time matches your expectation, and then post it publicly. A ten-second check prevents most scheduling mistakes.</p>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap reveal">
+<h2>Frequently asked questions</h2>
+<details><summary>What is a Discord timestamp?</summary><p>A Discord timestamp is a short code in the form &lt;t:UNIX:STYLE&gt; that Discord replaces with a date or time shown in each reader's own time zone.</p></details>
+<details><summary>How do I use a Discord timestamp?</summary><p>Generate a code, copy it, and paste it into any Discord message. Discord renders it automatically after you send.</p></details>
+<details><summary>Why does my timestamp show the wrong time?</summary><p>Usually the wrong time zone was selected in the generator. Choose the zone where the event is scheduled, not the zone of the readers. Also confirm that your Unix value is in seconds.</p></details>
+<details><summary>Do Discord timestamps work in embeds?</summary><p>Yes in descriptions and field values, but not in embed titles, footers or author names.</p></details>
+<details><summary>Is the generator free?</summary><p>Yes. It is free, needs no login, and runs entirely in your browser. Your selections are never sent to a server.</p></details>
+</div></section>
+
+<section id="about"><div class="wrap reveal">
+<h2>About this tool</h2>
+<p>Timestamp Generator was created by Waqas Bukhari to make scheduling across time zones painless for Discord communities. It is a static, privacy-friendly web page with no tracking of your event details. It is an independent project and is not affiliated with or endorsed by Discord Inc.</p>
+</div></section>
+<section id="why"><div class="wrap reveal">
+<h2>Why dynamic timestamps beat manual time conversions</h2>
+<p>Before timestamps existed, organizers posted a column of conversions or relied on members to do the math. Both approaches fail in predictable ways. Lists become outdated when clocks change, members misread abbreviations, and busy moderators forget to include a region. A dynamic timestamp solves all of this at once because the message carries one universal value instead of many local guesses.</p>
+<p>There is also a social benefit. Members in smaller regions often feel overlooked when announcements use only a few popular zones. A timestamp treats every reader equally, so a student in Karachi, a streamer in Toronto and a moderator in Sydney all read the same event in familiar local terms. Communities that adopt the habit usually see better attendance and fewer "what time is that for me?" replies.</p>
+<p>Finally, timestamps are self-maintaining. If you later correct an event, you edit one code and every reader's view updates in place. You never have to chase down several conversion posts, and you never risk leaving a stale time somewhere in the channel history.</p>
+</div></section>
+<section class="alt" id="mistakes"><div class="wrap reveal">
+<h2>Common Discord timestamp mistakes and how to fix them</h2>
+<p><strong>Using milliseconds.</strong> Many programming environments return milliseconds. Discord expects seconds, so a value with thirteen digits will display a date far in the future. Remove the last three digits or divide by 1,000.</p>
+<p><strong>Picking the wrong zone.</strong> If your event appears an hour or several hours off, reopen the generator and confirm the zone matches where you intended the time. Remember that the picker shows the time in the zone you selected, not in the viewer's zone.</p>
+<p><strong>Wrapping the code in backticks.</strong> Inline code and code blocks display raw text. Leave the angle-bracket code in plain message text so Discord can convert it.</p>
+<p><strong>Forgetting the angle brackets.</strong> The code must start with a less-than sign and end with a greater-than sign. Copying only the inner part produces ordinary text, so use the copy buttons to avoid typos.</p>
+<p><strong>Using it in unsupported places.</strong> Titles, footers and channel names cannot render timestamps. Move the code into the description or a normal message instead.</p>
+<p><strong>Expecting a time-only code to include a date.</strong> The short and long time styles show only the clock. For events that are not today, choose a date/time style so nobody has to guess the day.</p>
+<p>If you manage a large server, consider keeping a short pinned guide that explains how to read timestamps, so new members understand that the times they see are already converted for them. A single sentence such as "all event times below adjust to your own clock" removes most questions. Share this generator link with your moderators so everyone creates codes the same way and your announcements stay consistent over time.</p>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
